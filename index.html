@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人成果展示 | Portfolio</title>
+  <meta name="description" content="中英双语个人成果与项目案例展示网站" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-name"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work" data-i18n="nav.work"></a>
+        <a href="#writing" data-i18n="nav.writing"></a>
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <span class="lang-option" data-lang="zh">中</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-option" data-lang="en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏 Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="availability-pill" id="hero-badge"></div>
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+        <div class="hero-tags" id="hero-tags"></div>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-primary" data-i18n="hero.ctaPrimary"></a>
+          <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaSecondary"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心量化亮点 -->
+    <section class="metrics-band" aria-label="Key Highlights">
+      <div class="container">
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- 精选成果 / Case Studies -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="work.eyebrow"></p>
+            <h2 class="section-title" data-i18n="work.title"></h2>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="tablist"></div>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 方法论与思考沉淀 -->
+    <section class="section section-muted" id="writing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="writing.eyebrow"></p>
+            <h2 class="section-title" data-i18n="writing.title"></h2>
+          </div>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- 关于我与经历 -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-bio">
+          <p class="section-eyebrow" data-i18n="about.eyebrow"></p>
+          <h2 class="section-title" data-i18n="about.title"></h2>
+          <div class="about-paragraphs" id="about-paragraphs"></div>
+          <div class="skills-group" id="skills-group"></div>
+        </div>
+        <div class="about-timeline">
+          <h3 class="timeline-heading" data-i18n="about.timelineTitle"></h3>
+          <ol class="timeline" id="timeline-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="section section-contact" id="contact">
+      <div class="container contact-card">
+        <div>
+          <p class="section-eyebrow" data-i18n="contact.eyebrow"></p>
+          <h2 class="section-title" data-i18n="contact.title"></h2>
+          <p class="contact-desc" data-i18n="contact.desc"></p>
+        </div>
+        <div class="contact-actions">
+          <button type="button" class="btn btn-primary" id="copy-email-btn"></button>
+          <div class="social-links" id="social-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy"></span>
+      <span class="footer-note" data-i18n="footer.note"></span>
+    </div>
+  </footer>
+
+  <!-- 成果详情抽屉/弹窗 -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-category" id="modal-category"></span>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
